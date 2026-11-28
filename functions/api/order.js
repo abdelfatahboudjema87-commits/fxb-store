@@ -1,3 +1,4 @@
+```javascript
 // Cloudflare Pages Function: functions/api/order.js
 // Configure WHATSAPP_TOKEN and WHATSAPP_PHONE_NUMBER_ID in Cloudflare Pages secrets/vars.
 // The store destination number remains server-side and is never exposed to the browser.
@@ -7,12 +8,13 @@ const GRAPH_VERSION = "v23.0";
 export async function onRequestPost({ request, env }) {
   try {
     if (!env.WHATSAPP_TOKEN || !env.WHATSAPP_PHONE_NUMBER_ID) {
-      return Response.json({error:"إعدادات واتساب غير مكتملة على الخادم."},{status:503});
+      return Response.json({error:"استقبال الطلبات عبر واتساب غير مفعّل بعد. على إدارة المتجر إضافة WHATSAPP_TOKEN وWHATSAPP_PHONE_NUMBER_ID في إعدادات Cloudflare Pages ثم إعادة النشر."},{status:503});
     }
     const order = await request.json();
     if (!order.fullName || !/^0[567][0-9]{8}$/.test(order.phone) || !Array.isArray(order.products) || !order.products.length || !order.wilaya) {
       return Response.json({error:"بيانات الطلب غير مكتملة أو غير صحيحة."},{status:400});
     }
+    // Only allow this site's own numbered product images; do not fetch arbitrary client URLs.
     const origin = new URL(request.url).origin;
     for (const p of order.products) {
       if (!Number.isInteger(Number(p.id)) || Number(p.id)<1 || Number(p.id)>27 || !p.name) {
@@ -50,6 +52,7 @@ export async function onRequestPost({ request, env }) {
     const textResult = await sendText.json();
     if (!sendText.ok) return Response.json({error:"فشل إرسال تفاصيل الطلب عبر واتساب.",details:textResult},{status:502});
 
+    // Send every selected product photo as a separate WhatsApp image message.
     for (const product of order.products) {
       const imageResponse = await fetch(product.image);
       if (!imageResponse.ok) continue;
@@ -71,4 +74,5 @@ export async function onRequestPost({ request, env }) {
   } catch (e) {
     return Response.json({error:"حدث خطأ أثناء معالجة الطلب."},{status:500});
   }
-        }
+}
+```
