@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17130f">
+<title>FXB | Luxury Eyewear</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#17130f;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;
+ padding:35px 15px;
+ background:linear-gradient(135deg,#17130f,#392719);
+ border-bottom:1px solid #b89450;
+}
+.logo{
+ font-size:48px;
+ font-weight:bold;
+ letter-spacing:9px;
+ color:#e5c27b;
+}
+header p{color:#d6c5a3;letter-spacing:3px}
+.offer{
+ margin:22px 15px;
+ padding:25px 15px;
+ text-align:center;
+ border:1px solid #c9a45e;
+ border-radius:15px;
+ background:linear-gradient(135deg,#4b321c,#21180f);
+}
+.offer h2{color:#f3d18a}
+.offer strong{font-size:27px;color:#fff}
+.container{padding:15px;max-width:1100px;margin:auto}
+h2.section{text-align:center;color:#e5c27b;margin:35px 0}
+.products{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+.product{
+ background:#29221b;
+ border:1px solid #6e5635;
+ border-radius:12px;
+ overflow:hidden;
+ text-align:center;
+ padding-bottom:15px;
+}
+.product img{
+ width:100%;
+ aspect-ratio:1/1;
+ object-fit:cover;
+ background:#443729;
+}
+.product h3{font-size:15px}
+.price{color:#e5c27b;font-weight:bold}
+button{
+ background:linear-gradient(135deg,#e5c27b,#a77a35);
+ border:0;
+ padding:12px 18px;
+ border-radius:7px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.product button{width:90%}
+form{
+ background:#29221b;
+ border:1px solid #a7864d;
+ padding:20px;
+ border-radius:14px;
+ margin:30px 0;
+}
+label{display:block;margin:15px 0 7px}
+input,select{
+ width:100%;
+ padding:13px;
+ border-radius:7px;
+ border:1px solid #8b7048;
+ background:#17130f;
+ color:white;
+ font-size:16px;
+}
+.total{
+ background:#40301e;
+ padding:18px;
+ border-radius:10px;
+ line-height:2;
+ margin-top:20px;
+}
+.submit{width:100%;margin-top:20px;font-size:17px}
+footer{text-align:center;padding:30px;color:#b99b68}
+@media(min-width:700px){
+ .products{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">FXB</div>
+ <p>LUXURY EYEWEAR COLLECTION</p>
+</header>
+
+<div class="offer">
+ <h2>عرض خاص لفترة محدودة</h2>
+ <p>قطعة واحدة بسعر</p>
+ <strong>2,600 دج</strong>
+ <p>قطعتين بسعر 4,900 دج</p>
+ <h2>🎁 + هدية مجانية</h2>
+</div>
+
+<main class="container">
+<h2 class="section">اكتشف مجموعتنا</h2>
+<div class="products" id="products"></div>
+
+<h2 class="section">اطلب الآن</h2>
+
+<form id="orderForm">
+<label>الاسم واللقب</label>
+<input id="fullname" required placeholder="أدخل اسمك ولقبك">
+
+<label>رقم الهاتف</label>
+<input id="phone" type="tel" maxlength="10"
+inputmode="numeric" required placeholder="05 / 06 / 07">
+
+<label>تأكيد رقم الهاتف</label>
+<input id="confirmPhone" type="tel" maxlength="10"
+inputmode="numeric" required placeholder="أعد إدخال رقم الهاتف">
+
+<label>الولاية</label>
+<select id="wilaya" required>
+<option value="">اختر الولاية</option>
+</select>
+
+<label>طريقة التوصيل</label>
+<select id="delivery">
+<option value="home">توصيل إلى المنزل</option>
+<option value="desk">توصيل إلى مكتب التوصيل</option>
+</select>
+
+<label>البلدية والعنوان</label>
+<input id="address" required placeholder="البلدية والعنوان بالتفصيل">
+
+<label>المنتج المختار</label>
+<select id="selectedProduct" required>
+<option value="">اختر النظارة</option>
+</select>
+
+<label>الكمية</label>
+<select id="quantity">
+<option value="1">قطعة واحدة</option>
+<option value="2">قطعتان + هدية مجانية</option>
+</select>
+
+<div class="total">
+<div>سعر المنتجات: <strong id="productPrice">2600</strong> دج</div>
+<div>سعر التوصيل: <strong id="shipping">0</strong> دج</div>
+<hr>
+<div>المجموع النهائي: <strong id="total">2600</strong> دج</div>
+</div>
+
+<button class="submit" type="submit">تأكيد الطلب</button>
+</form>
+</main>
+
+<footer>FXB — LUXURY IN EVERY DETAIL</footer>
+
+<script>
+const products = Array.from({length:27},(_,i)=>({
+ id:i+1,
+ name:"نظارات FXB رقم "+(i+1),
+ image:"images/"+String(i+1).padStart(2,"0")+".jpg"
+}));
+
+const productBox=document.getElementById("products");
+const productSelect=document.getElementById("selectedProduct");
+
+products.forEach(p=>{
+ const card=document.createElement("div");
+ card.className="product";
+ card.innerHTML=`
+ <img src="${p.image}" alt="${p.name}">
+ <h3>${p.name}</h3>
+ <p class="price">2,600 دج</p>
+ <button type="button" onclick="chooseProduct(${p.id})">اطلب الآن</button>`;
+ productBox.appendChild(card);
+
+ const option=document.createElement("option");
+ option.value=p.id;
+ option.textContent=p.name;
+ productSelect.appendChild(option);
+});
+
+function chooseProduct(id){
+ productSelect.value=id;
+ document.getElementById("orderForm").scrollIntoView({behavior:"smooth"});
+}
+
+const deliveryPrices={
+"أدرار":[1100,750],"الشلف":[700,400],"الأغواط":[900,550],
+"أم البواقي":[800,450],"باتنة":[800,450],"بجاية":[700,450],
+"بسكرة":[900,550],"بشار":[1100,700],"البليدة":[500,350],
+"البويرة":[650,450],"تمنراست":[1500,1100],"تبسة":[800,500],
+"تلمسان":[800,450],"تيارت":[800,450],"تيزي وزو":[650,400],
+"الجزائر":[500,350],"الجلفة":[900,550],"جيجل":[700,450],
+"سطيف":[700,450],"سعيدة":[800,450],"سكيكدة":[700,450],
+"سيدي بلعباس":[700,450],"عنابة":[700,450],"قالمة":[800,450],
+"قسنطينة":[700,450],"المدية":[650,450],"مستغانم":[700,450],
+"المسيلة":[800,500],"معسكر":[700,450],"ورقلة":[1000,600],
+"وهران":[700,400],"البيض":[1000,700],"إليزي":[1500,1050],
+"برج بوعريريج":[700,450],"بومرداس":[450,300],"الطارف":[800,450],
+"تندوف":[1300,750],"تيسمسيلت":[800,450],"الوادي":[900,550],
+"خنشلة":[800,500],"سوق أهراس":[800,500],"تيبازة":[600,350],
+"ميلة":[700,450],"عين الدفلى":[700,450],"النعامة":[1000,600],
+"عين تموشنت":[700,450],"غرداية":[1000,550],"غليزان":[700,450],
+"تيميمون":[1300,750],"أولاد جلال":[900,550],"بني عباس":[1300,800],
+"إن صالح":[1400,950],"تقرت":[950,600],"جانت":[2200,1550],
+"المغير":[950,600],"المنيعة":[1000,550]
+};
+
+const wilaya=document.getElementById("wilaya");
+Object.keys(deliveryPrices).forEach(name=>{
+ const op=document.createElement("option");
+ op.value=name;op.textContent=name;
+ wilaya.appendChild(op);
+});
+
+function updateTotal(){
+ const q=Number(document.getElementById("quantity").value);
+ const p=q===2?4900:2600;
+ const prices=deliveryPrices[wilaya.value];
+ const method=document.getElementById("delivery").value;
+ const ship=prices?prices[method==="home"?0:1]:0;
+
+ document.getElementById("productPrice").textContent=p;
+ document.getElementById("shipping").textContent=ship;
+ document.getElementById("total").textContent=p+ship;
+}
+wilaya.onchange=updateTotal;
+document.getElementById("quantity").onchange=updateTotal;
+document.getElementById("delivery").onchange=updateTotal;
+
+document.getElementById("orderForm").onsubmit=e=>{
+ e.preventDefault();
+ const phone=document.getElementById("phone").value.trim();
+ const confirm=document.getElementById("confirmPhone").value.trim();
+
+ if(!/^(05|06|07)[0-9]{8}$/.test(phone)){
+  alert("رقم الهاتف غير صحيح! يجب أن يبدأ بـ 05 أو 06 أو 07 ويتكون من 10 أرقام.");
+  return;
+ }
+ if(phone!==confirm){
+  alert("رقما الهاتف غير متطابقين!");
+  return;
+ }
+ alert("تم التحقق من المعلومات. سنكمل ربط نظام إرسال الطلبات في الخطوة القادمة.");
+};
+</script>
+</body>
+  </html>
